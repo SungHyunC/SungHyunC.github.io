@@ -52,6 +52,15 @@ export const awards: Entry[] = [
     detail: { en: 'Video2URDF, built solo', ko: 'Video2URDF 1인 개발' },
   },
   {
+    title: { en: '1st Place (Gold Prize)', ko: '1위 (금상)' },
+    org: {
+      en: 'Capstone Design II Final Presentations, Korea University Sejong',
+      ko: '고려대학교 세종캠퍼스 캡스톤디자인Ⅱ 발표회',
+    },
+    date: { en: 'Dec 2026', ko: '2026년 12월' },
+    detail: { en: 'MA-BEMS, first of 10 projects', ko: 'MA-BEMS · 발표 10건 중 1위 · 전태웅교수 장학금' },
+  },
+  {
     title: { en: 'Top Award', ko: '최우수상' },
     org: { en: 'KU\u00a0AI Startup Idea Challenge 2026, Korea University', ko: '2026 고려대학교 KU\u00a0AI 창업 아이디어 챌린지' },
     date: { en: 'Aug 2026', ko: '2026년 8월' },

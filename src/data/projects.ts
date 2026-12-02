@@ -30,6 +30,18 @@ export const capstoneAward: Award = {
   medal: 'star',
 }
 
+/** Department ranking notice, Dec 2, 2026: 1st of 10 at the 20th Capstone Design II presentations (Dec 1). */
+export const capstoneIIAward: Award = {
+  short: { en: '1st Place · Capstone Design II', ko: '캡스톤디자인Ⅱ 1위' },
+  title: { en: '1st Place · Gold Prize', ko: '1위 · 금상' },
+  event: { en: 'Capstone Design II Final Presentations, Korea University Sejong', ko: '고려대학교 세종캠퍼스 캡스톤디자인Ⅱ 발표회' },
+  date: { en: 'Dec 2026', ko: '2026년 12월' },
+  href: 'https://software.korea.ac.kr/bbs/software/348/275014/artclView.do',
+  note: { en: 'First of 10 projects', ko: '발표 10건 중 1위 · 전태웅교수 장학금' },
+  medal: 'place',
+  place: 1,
+}
+
 export const kuAiAward: Award = {
   short: { en: 'Top Award · KU AI Idea Challenge', ko: 'KU AI 창업 챌린지 최우수상' },
   title: { en: 'Top Award', ko: '최우수상' },
@@ -243,6 +255,7 @@ export const projects: Project[] = [
       { kind: 'demo', label: { en: 'Live dashboard', ko: '라이브 대시보드' }, href: 'https://sunghyunc.github.io/ma-bems/' },
       { kind: 'repo', label: { en: 'Repository', ko: '저장소' }, href: `${GH}/ma-bems-project` },
     ],
+    award: capstoneIIAward,
   },
   {
     id: 'multi-agent-bems',
