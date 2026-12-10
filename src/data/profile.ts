@@ -150,7 +150,7 @@ export type SkillGroup = { id: 'lang' | 'ml' | 'sim' | 'ai' | 'web' | 'tools'; g
 
 /** The same rows and order as the Tech stack section of the GitHub profile README. */
 export const skills: SkillGroup[] = [
-  { id: 'lang', group: { en: 'Languages', ko: '언어' }, items: ['Python', 'TypeScript', 'JavaScript', 'Kotlin', 'Swift', 'C#', 'SQL'] },
+  { id: 'lang', group: { en: 'Languages', ko: '언어' }, items: ['Python', 'TypeScript', 'JavaScript', 'C++', 'Rust', 'Kotlin', 'Swift', 'C#', 'SQL'] },
   { id: 'ml', group: { en: 'ML & RL', ko: 'ML · 강화학습' }, items: ['PyTorch', 'JAX', 'Ray RLlib', 'scikit-learn', 'QLoRA', 'YOLO', 'OpenCV'] },
   {
     id: 'sim',

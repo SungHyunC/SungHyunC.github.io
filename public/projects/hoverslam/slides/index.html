@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hoverslam: project overview</title>
+<meta name="description" content="hoverslam: propulsive-landing flight software in C++20 with a Rust simulator, voter and ground station, tested in software-in-the-loop simulation. 18 slides.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="hoverslam: project overview">
+<meta property="og:url" content="https://sunghyunc.github.io/projects/hoverslam/slides/">
+<meta property="og:image" content="https://sunghyunc.github.io/projects/hoverslam/poster.jpg">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&amp;display=swap">
+<style>
+/* ---- deck.css, verbatim ---- */
+/* hoverslam deck: shared look. Background matches the media frames (#16191E). */
+section {
+  background: #16191E;
+  color: #ECEEF1;
+  font-family: "Inter", sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+h1, h2, h3 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #ECEEF1;
+  margin: 0;
+}
+h1 { font-size: 120px; font-weight: 700; line-height: 1.05; letter-spacing: -2px; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; letter-spacing: -1px; }
+h3 { font-size: 36px; font-weight: 600; line-height: 1.2; }
+p { margin: 0; font-size: 28px; line-height: 1.4; color: #B9C2CC; }
+a { color: #338CED; text-decoration: none; }
+
+/* slide kinds */
+.content { padding: 128px 128px 160px; }
+.bleed { padding: 0; }
+.cover { padding: 128px 128px 160px; justify-content: center; }
+.accent { background: #1B4A8C; padding: 128px 128px 160px; }
+
+/* text roles */
+.kick { font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.3; letter-spacing: 1px; color: #E76624; }
+.lead { font-size: 36px; line-height: 1.35; color: #B9C2CC; }
+.body { font-size: 28px; line-height: 1.4; color: #B9C2CC; }
+.small { font-size: 24px; line-height: 1.35; color: #8C96A1; }
+.lbl { font-size: 28px; line-height: 1.35; color: #B9C2CC; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.num { font-family: "Space Grotesk", sans-serif; font-size: 120px; font-weight: 600; line-height: 1; letter-spacing: -2px; color: #ECEEF1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.num-m { font-family: "Space Grotesk", sans-serif; font-size: 64px; font-weight: 600; line-height: 1.05; color: #ECEEF1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.link { font-family: "JetBrains Mono", monospace; font-size: 36px; line-height: 1.3; color: #338CED; }
+
+/* footer band: one pinned 24px row */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.src { font-size: 24px; line-height: 1.3; color: #8C96A1; }
+.pg { font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.3; color: #8C96A1; }
+.pg::after { content: counter(page); }
+
+/* blocks */
+.head { margin-bottom: 48px; }
+.w1300 { width: 1300px; }
+.w1400 { width: 1400px; }
+.spacer { flex: 1; }
+.next { margin-top: 40px; }
+.stack { display: flex; flex-direction: column; gap: 40px; }
+.cover-stack { display: flex; flex-direction: column; gap: 32px; }
+.rule { width: 240px; height: 8px; background: #E76624; border-radius: 4px; }
+.full { width: 1920px; height: 1080px; object-fit: contain; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.card { background: #1D2128; border: 2px solid #2C323B; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.stat { display: flex; flex-direction: column; gap: 16px; border-top: 4px solid #E76624; padding-top: 28px; }
+
+/* video slide */
+.video-row { display: flex; gap: 64px; align-items: center; }
+.frame { width: 1152px; height: 648px; object-fit: contain; border: 2px solid #2C323B; border-radius: 12px; }
+.chapters { display: flex; flex-direction: column; gap: 18px; width: 440px; }
+.chap { display: flex; gap: 24px; align-items: center; }
+.ct { font-family: "JetBrains Mono", monospace; font-size: 28px; line-height: 1.3; color: #338CED; width: 84px; }
+.cl { font-size: 28px; line-height: 1.3; color: #ECEEF1; }
+
+/* tables: type on the table, alignment and colour on cells */
+.tbl { width: 1664px; font-family: "Inter", sans-serif; font-size: 28px; color: #B9C2CC; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: 18px 20px; }
+.tbl th { color: #ECEEF1; font-weight: 600; }
+.thr { background: #1D2128; }
+.l { text-align: left; }
+.r { text-align: right; }
+
+/* closing slide */
+.parts { display: grid; grid-template-columns: 300px 1fr; gap: 12px 40px; margin-top: 16px; }
+.pk { font-family: "Space Grotesk", sans-serif; font-size: 28px; line-height: 1.4; font-weight: 600; color: #ECEEF1; }
+.pv { font-size: 28px; line-height: 1.4; color: #B9C2CC; }
+
+/* accent statement slide: light text on deep blue */
+.accent .kick { color: #CFE0F5; }
+.accent .body { color: #CFE0F5; }
+.accent .src { color: #CFE0F5; }
+.accent .pg { color: #CFE0F5; }
+.statement { margin-top: 24px; width: 1600px; }
+
+/* arrival: cards and figures rise in, staged */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+.card, .stat { animation: rise 600ms ease-out both; animation-delay: calc(var(--i) * 120ms); }
+
+/* ---- viewer ---- */
+html, body { margin: 0; height: 100%; background: #0b0d10; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+.viewport { position: fixed; inset: 0; overflow: hidden; }
+.deck {
+  position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px;
+  transform-origin: 0 0; background: #16191E; overflow: hidden;
+}
+/* Every section stays rendered (visibility, not display:none) so the CSS page counter
+   gives each slide its own number. */
+.deck > section {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; margin: 0;
+  visibility: hidden; opacity: 0;
+}
+.deck > section.on { visibility: visible; opacity: 1; z-index: 1; }
+.deck > section[data-transition="fade"] { transition: opacity 350ms ease, visibility 0s linear 350ms; }
+.deck > section[data-transition="fade"].on { transition: opacity 350ms ease, visibility 0s; }
+/* replay the rise-in when a slide shows */
+.deck > section:not(.on) .card, .deck > section:not(.on) .stat { animation: none; }
+.deck video { display: block; background: #16191E; }
+
+.bar {
+  position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 4px; padding: 3px;
+  background: rgba(22, 25, 30, .82); border: 1px solid #2C323B; border-radius: 999px;
+  font: 500 13px/1 "JetBrains Mono", ui-monospace, monospace; color: #B9C2CC;
+  backdrop-filter: blur(6px); user-select: none; transition: opacity 300ms;
+}
+.bar button {
+  all: unset; cursor: pointer; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 999px; color: #ECEEF1; font-size: 18px;
+}
+.bar button:hover { background: #2C323B; }
+.bar button:focus-visible { outline: 2px solid #338CED; }
+.bar button:disabled { opacity: .35; cursor: default; background: none; }
+.count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+.home { color: #8C96A1; text-decoration: none; padding: 0 10px 0 6px; border-left: 1px solid #2C323B; }
+.home:hover { color: #ECEEF1; }
+@media (prefers-reduced-motion: reduce) {
+  .deck > section[data-transition="fade"], .deck > section[data-transition="fade"].on { transition: none; }
+  .card, .stat { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport">
+<main class="deck" id="deck" aria-roledescription="slide deck" aria-label="hoverslam: project overview">
+<section id="cover" class="cover" data-transition="fade">
+<div class="cover-stack">
+<h1>hoverslam</h1>
+<p class="lead w1300">Propulsive-landing flight software, tested in software-in-the-loop simulation</p>
+<div class="rule"></div>
+<p class="body mono">C++20 · Rust · TypeScript · Python</p>
+</div>
+<div class="foot"><p class="src mono">github.com/SungHyunC/hoverslam</p></div>
+</section>
+<section id="video" class="content" data-transition="fade">
+<h2 class="head">The project in two and a half minutes</h2>
+<div class="video-row">
+<video class="frame" src="../hoverslam-overview.mp4" poster="../media/title.png" playsinline controls preload="metadata" data-start="click" aria-label="Overview video, 150 s with captions: the architecture, a crosswind landing, a GNSS receiver failing, an fsw replica crashing, the weekly Monte Carlo results and what testing caught"><track kind="captions" src="../hoverslam-overview.vtt" srclang="en" label="English"></video>
+<div class="chapters">
+<p class="small">Chapters</p>
+<div class="chap"><p class="ct">0:05</p><p class="cl">What it is</p></div>
+<div class="chap"><p class="ct">0:21</p><p class="cl">Landing in wind</p></div>
+<div class="chap"><p class="ct">0:49</p><p class="cl">A sensor fails</p></div>
+<div class="chap"><p class="ct">1:12</p><p class="cl">A replica fails</p></div>
+<div class="chap"><p class="ct">1:33</p><p class="cl">Weekly results</p></div>
+<div class="chap"><p class="ct">2:00</p><p class="cl">What testing caught</p></div>
+<div class="chap"><p class="ct">2:20</p><p class="cl">Where to find it</p></div>
+<p class="small">Captions on screen, no sound</p>
+</div>
+</div>
+<div class="foot"><p class="src">Rendered from real SIL flights: the simulator’s truth and the ground station’s own recordings</p><div class="pg"></div></div>
+</section>
+<section id="vehicle" class="content" data-transition="fade">
+<h2 class="head">A small hopper, flown entirely in software</h2>
+<p class="lead w1300">It lifts off, hovers at 20 m, diverts 50 m to a second pad and lands. The flight software sees only sensor packets and commands only an engine and a gimbal; an independent physics simulator flies everything else.</p>
+<div class="spacer"></div>
+<div class="grid3">
+<div class="stat" style="--i:0"><p class="num">800 kg</p><p class="lbl">dry mass</p></div>
+<div class="stat" style="--i:1"><p class="num">400 kg</p><p class="lbl">propellant</p></div>
+<div class="stat" style="--i:2"><p class="num">20 kN</p><p class="lbl">one gimbaled engine</p></div>
+</div>
+<div class="foot"><p class="src">Source: README, introduction and Stage 2</p><div class="pg"></div></div>
+</section>
+<section id="architecture" class="bleed" data-transition="fade">
+<img class="full" src="../media/architecture.png" alt="Diagram, five parts in one lockstep loop: hs-sim (Rust, 6-DoF physics at 1 kHz, the clock master) sends SensorFrame at 100 Hz and takes ActuatorCommand; hs-voter (Rust) votes three replicas bit for bit, in triplex only; hs-fsw (C++20, GNC at 100 Hz, no allocation in flight) sends telemetry to hs-ground (Rust: record, replay, uplink) and takes its commands; hs-ground feeds a TypeScript dashboard over WebSocket; navigation is a 19-state EKF in C++, Rust and Python, bit-identical on 233,097 recorded frames.">
+</section>
+<section id="stages" class="content" data-transition="fade">
+<h2 class="head">Three stages, each closed with numbers</h2>
+<div class="grid3">
+<div class="card" style="--i:0">
+<p class="kick">STAGE 1</p>
+<h3>Hover</h3>
+<p class="body">Arm, launch to 20 m, hover for 10 s, descend and land back on the pad.</p>
+<div class="spacer"></div>
+<p class="num-m">0.048 m</p>
+<p class="small">worst hover error after settling, 10 of 10 seeds; the limit is 0.5 m</p>
+</div>
+<div class="card" style="--i:1">
+<p class="kick">STAGE 2</p>
+<h3>Precision landing in wind</h3>
+<p class="body">A 19-state navigation filter and an on-board planner divert 50 m to a second pad.</p>
+<div class="spacer"></div>
+<p class="num-m">200/200</p>
+<p class="small">landings passed the gate in 2.2 and 6 m/s winds; worst miss 0.30 m</p>
+</div>
+<div class="card" style="--i:2">
+<p class="kick">STAGE 3</p>
+<h3>Fault tolerance</h3>
+<p class="body">Three units of every sensor, checked leg switches and three fsw replicas behind a voter.</p>
+<div class="spacer"></div>
+<p class="num-m">6,000</p>
+<p class="small">flights a week in seven campaigns, every one safe</p>
+</div>
+</div>
+<div class="foot"><p class="src">Source: README, Stages 1–3 and Roadmap</p><div class="pg"></div></div>
+</section>
+<section id="landing" class="bleed" data-transition="fade">
+<video class="full" src="../media/render-crosswind.mp4" poster="../media/render-crosswind-divert.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="Render of a precision landing in a 6 m/s crosswind, seed 1, at 2× real time: the hopper lifts off from LP-1, diverts 50 m and lands on TP-1, shown from the side and from above, with height and speed traces and the flight-mode timeline"></video>
+</section>
+<section id="accuracy" class="content" data-transition="fade">
+<h2 class="head">Every seed lands on the pad</h2>
+<div class="stack">
+<p class="lead w1400">A 50 m divert from LP-1 to TP-1 in Dryden turbulence, with per-seed dispersions of mass, centre of mass, thrust, throttle lag and sensor biases.</p>
+<table class="tbl">
+<tr class="thr"><th class="l" style="width:28%">Wind</th><th class="r" style="width:12%">Flights</th><th class="r" style="width:18%">Passed the gate</th><th class="r" style="width:22%">Miss, median / worst</th><th class="r" style="width:20%">Touchdown, down</th></tr>
+<tr><td class="l">Nominal, 2.2 m/s</td><td class="r">100</td><td class="r">100</td><td class="r">0.11 / 0.28 m</td><td class="r">0.51 m/s</td></tr>
+<tr><td class="l">Headwind, 6 m/s</td><td class="r">50</td><td class="r">50</td><td class="r">0.09 / 0.30 m</td><td class="r">0.51 m/s</td></tr>
+<tr><td class="l">Crosswind, 6 m/s</td><td class="r">50</td><td class="r">50</td><td class="r">0.10 / 0.29 m</td><td class="r">0.51 m/s</td></tr>
+</table>
+<p class="small">Miss: the base centre at touchdown to the pad centre, from the simulator’s truth. Touchdown speed is the median; the limits are 2.0 m/s down and 0.5 m/s lateral.</p>
+</div>
+<div class="foot"><p class="src">Source: README § Stage 2, Landing accuracy</p><div class="pg"></div></div>
+</section>
+<section id="navigation" class="content" data-transition="fade">
+<h2 class="head">One filter, three languages, bit for bit</h2>
+<p class="lead w1400">The 19-state EKF flies in C++. A Rust port and the Python reference replay every recorded sensor stream, and every pair of the three is compared frame by frame.</p>
+<div class="spacer"></div>
+<div class="grid3">
+<div class="stat" style="--i:0"><p class="num">233,097</p><p class="lbl">frames replayed, from 65 logs</p></div>
+<div class="stat" style="--i:1"><p class="num">195/195</p><p class="lbl">pairwise comparisons bit-identical</p></div>
+<div class="stat" style="--i:2"><p class="num">0</p><p class="lbl">largest normalized difference; the limit is 1e-9</p></div>
+</div>
+<div class="foot"><p class="src">Source: README § Stage 2, Navigation</p><div class="pg"></div></div>
+</section>
+<section id="faults" class="accent" data-transition="fade">
+<p class="kick">THE CONTRACT · docs/fdir.md</p>
+<h2 class="statement">Fail-operational after the first fault, fail-safe where possible after a second</h2>
+<div class="spacer"></div>
+<div class="grid2">
+<div class="stat" style="--i:0"><h3>3 units of every sensor</h3><p class="body">IMU, GNSS receiver and altimeter, read through measurement management</p></div>
+<div class="stat" style="--i:1"><h3>4 leg switches</h3><p class="body">confirm the touchdown; a switch that lies is disqualified</p></div>
+<div class="stat" style="--i:2"><h3>3 fsw replicas</h3><p class="body">in triplex, voted bit for bit every cycle by hs-voter</p></div>
+<div class="stat" style="--i:3"><h3>A safe abort in every phase</h3><p class="body">and no LAUNCH until every sensor kind is triplex and calibrated</p></div>
+</div>
+<div class="foot"><p class="src">Source: README § Stage 3, Fault tolerance</p><div class="pg"></div></div>
+</section>
+<section id="sensor" class="bleed" data-transition="fade">
+<video class="full" src="../media/render-s7.mp4" poster="../media/render-s7-isolated.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="Render of case S7, seed 1, at 2× real time: GNSS receiver B of three drifts away during the divert; its test statistic crosses the isolation threshold and it is isolated 4.95 s after onset, while the hopper flies on and lands on TP-1"></video>
+</section>
+<section id="latency" class="bleed" data-transition="fade">
+<img class="full" src="../media/04-detection-latency.png" alt="Chart, detection latency per catalogue case on a log scale from fault onset to isolation: from about 0.02 s for an IMU returning 1e300 or an altimeter NaN, to seconds for slow receiver ramps (S7 median 4.7 s), to 42.3 s at the median for every receiver drifting together (C1), with the detected and flown count of each case">
+</section>
+<section id="triplex" class="bleed" data-transition="fade">
+<video class="full" src="../media/render-x1.mp4" poster="../media/render-x1-overlay.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="Render of triplex case X1, seed 1, at 2× real time: fsw replica B crashes in the divert and is isolated, replicas A and C fly on, and the trajectory lies on the fault-free simplex flight of the same seed through to the landing on TP-1"></video>
+</section>
+<section id="campaigns" class="bleed" data-transition="fade">
+<img class="full" src="../media/01-campaigns.png" alt="Chart, seven stage-3 campaigns with every flight safe, each with the one-sided 95 % lower bound on its safe fraction: sensor faults 3,000/3,000 (99.90 %, gate 99 %), second fault 300/300 (99.01 %, gate 97 %), relay faults 1,000/1,000 (99.70 %, gate 98 %), fault-free control 1,000/1,000 (99.70 %), common drift C1 100/100 (97.05 %), pad cases 100/100 (97.05 %, all refused LAUNCH), triplex 500/500 (99.40 %, truth identical in all 500)">
+</section>
+<section id="relay" class="bleed" data-transition="fade">
+<img class="full" src="../media/02-relay-history.png" alt="Chart, safe landings of 1000 in the relay-fault campaign: 869 on stage 2’s first run (bound 85.01 %), 896 after the planner thread (#29, bound 87.87 %), 1000 after the safe abort (#30, bound 99.70 %), and 1000 in the stage-3 weekly run (bound 99.70 %)">
+</section>
+<section id="realtime" class="bleed" data-transition="fade">
+<img class="full" src="../media/05-voter-overhead.png" alt="Chart, voter overhead per 10 ms cycle in real time over 10 seeds, log scale: the added median and added 99th percentile stay between about 100 and 300 µs, and the worst triplex round trip stays under 4 ms against the 10 ms frame; notes give a 126 µs median, a 148 µs 99th percentile and fsw’s worst cycle of 343 µs">
+</section>
+<section id="caught" class="content" data-transition="fade">
+<h2 class="head">What testing caught</h2>
+<div class="grid2">
+<div class="card" style="--i:0"><h3>FDIR-10’s 50 s, at its edge</h3><p class="body">A 5-seed study gave about 2 s of margin. 100 dispersed flights found two past it, at 51.2 and 52.9 s, all safe (#42).</p></div>
+<div class="card" style="--i:1"><h3>An unbounded lower-height rule</h3><p class="body">One height fault on a legal 50 m, 60 s hover ran the vehicle out of propellant: a 10 to 16 m/s impact. Now bounded, and all 16 long-mission cases land.</p></div>
+<div class="card" style="--i:2"><h3>A stale bit-flip target</h3><p class="body">A new field moved the flip onto a word rewritten every cycle: a test that passed while testing nothing. Flips now name fields.</p></div>
+<div class="card" style="--i:3"><h3>Events lost on long flights</h3><p class="body">The harness checked CRCs in Python, bit by bit, and fell behind after about 43 s on CI’s 208 KB socket buffer. A 4 MB local buffer had hidden it.</p></div>
+</div>
+<div class="foot"><p class="src">Source: README § Stage 3, What testing caught</p><div class="pg"></div></div>
+</section>
+<section id="edges" class="content" data-transition="fade">
+<h2 class="head">What is still open</h2>
+<table class="tbl">
+<tr class="thr"><th class="l" style="width:27%">Item</th><th class="l" style="width:59%">Where it stands</th><th class="l" style="width:14%">Tracked as</th></tr>
+<tr><td class="l">FDIR-10 at its edge</td><td class="l">56 of 58 drift flights at 0.05 m/s or more set the monitor bit within 50 s; two took 51.2 and 52.9 s. All 100 flights were safe.</td><td class="l">#42</td></tr>
+<tr><td class="l">Replica rejoin</td><td class="l">A restarted fsw replica does not rejoin the vote yet.</td><td class="l">FDIR-20</td></tr>
+<tr><td class="l">Backup estimate at touchdown</td><td class="l">It over-reads lateral speed: in 2 relay flights fsw reported a hard impact while the truth was inside the limits.</td><td class="l">#41</td></tr>
+<tr><td class="l">A hung fsw in the harness</td><td class="l">Classed as a host fault (INVALID_RUN), not as a flight failure.</td><td class="l">#43</td></tr>
+</table>
+<p class="body next">Next, optional: stage 4, a sensor node on a microcontroller in no_std Rust.</p>
+<div class="foot"><p class="src">Source: README § Stage 3 and Roadmap; GitHub issues #41–#43</p><div class="pg"></div></div>
+</section>
+<section id="close" class="cover" data-transition="fade">
+<div class="cover-stack">
+<h1>hoverslam</h1>
+<p class="link"><a href="https://github.com/SungHyunC/hoverslam">github.com/SungHyunC/hoverslam</a></p>
+<div class="parts">
+<p class="pk">flight software</p><p class="pv">C++20 at 100 Hz, no allocation in flight</p>
+<p class="pk">simulator</p><p class="pv">Rust, 6-DoF at 1 kHz, the lockstep clock master</p>
+<p class="pk">navigation</p><p class="pv">19-state EKF, bit-identical in C++, Rust and Python</p>
+<p class="pk">voter</p><p class="pv">Rust, three fsw replicas voted bit for bit</p>
+<p class="pk">ground station</p><p class="pv">Rust, with a TypeScript dashboard</p>
+</div>
+</div>
+<div class="foot"><p class="src">Every number in this deck is from the README at commit 8233d1c or weekly Monte Carlo run 48340606695.</p><div class="pg"></div></div>
+</section>
+</main>
+</div>
+<nav class="bar" id="bar" aria-label="Slide navigation">
+<button id="prev" type="button" aria-label="Previous slide">&#8249;</button>
+<span class="count" id="count" aria-live="polite">1 / 18</span>
+<button id="next" type="button" aria-label="Next slide">&#8250;</button>
+<a class="home" href="../../../#projects" title="Back to the portfolio">site</a>
+</nav>
+<script>
+(function () {
+  var deck = document.getElementById('deck')
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(':scope > section'))
+  var count = document.getElementById('count')
+  var prevBtn = document.getElementById('prev')
+  var nextBtn = document.getElementById('next')
+  var n = slides.length
+  var cur = -1
+
+  slides.forEach(function (s, i) {
+    s.setAttribute('role', 'group')
+    s.setAttribute('aria-roledescription', 'slide')
+    s.setAttribute('aria-label', (i + 1) + ' of ' + n)
+  })
+
+  function fit() {
+    var k = Math.min(window.innerWidth / 1920, window.innerHeight / 1080)
+    deck.style.transform = 'scale(' + k + ') translate(-50%, -50%)'
+  }
+
+  function fromHash() {
+    var m = /^#slide-(\d+)$/.exec(location.hash)
+    if (!m) return 0
+    return Math.min(Math.max(parseInt(m[1], 10), 1), n) - 1
+  }
+
+  function show(i) {
+    i = Math.min(Math.max(i, 0), n - 1)
+    if (i === cur) return
+    if (cur >= 0) {
+      slides[cur].classList.remove('on')
+      slides[cur].setAttribute('aria-hidden', 'true')
+      slides[cur].querySelectorAll('video').forEach(function (v) { v.pause() })
+    }
+    cur = i
+    var s = slides[i]
+    s.classList.add('on')
+    s.removeAttribute('aria-hidden')
+    s.querySelectorAll('video').forEach(function (v) {
+      if (v.dataset.start === 'click') return
+      v.muted = true
+      if (v.ended) v.currentTime = 0
+      var p = v.play()
+      if (p && p.catch) p.catch(function () {})
+    })
+    count.textContent = (i + 1) + ' / ' + n
+    prevBtn.disabled = i === 0
+    nextBtn.disabled = i === n - 1
+    var h = '#slide-' + (i + 1)
+    if (location.hash !== h) history.replaceState(null, '', h)
+  }
+
+  slides.forEach(function (s) { s.setAttribute('aria-hidden', 'true') })
+
+  prevBtn.addEventListener('click', function () { show(cur - 1) })
+  nextBtn.addEventListener('click', function () { show(cur + 1) })
+
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return
+    var t = e.target
+    var onVideo = t && t.tagName === 'VIDEO'
+    var k = e.key
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !onVideo && !e.shiftKey)) {
+      e.preventDefault(); show(cur + 1)
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && !onVideo && e.shiftKey)) {
+      e.preventDefault(); show(cur - 1)
+    } else if (k === 'Home') {
+      e.preventDefault(); show(0)
+    } else if (k === 'End') {
+      e.preventDefault(); show(n - 1)
+    }
+  })
+
+  // Click zones: the left third goes back, the rest goes forward. Videos and links keep their clicks.
+  document.getElementById('viewport').addEventListener('click', function (e) {
+    if (e.target.closest('video, a, button')) return
+    if (swiped) { swiped = false; return }
+    if (e.clientX < window.innerWidth / 3) show(cur - 1)
+    else show(cur + 1)
+  })
+
+  var x0 = null, y0 = null, swiped = false
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { x0 = null; return }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; swiped = false
+  }, { passive: true })
+  window.addEventListener('touchend', function (e) {
+    if (x0 === null) return
+    var dx = e.changedTouches[0].clientX - x0
+    var dy = e.changedTouches[0].clientY - y0
+    x0 = null
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      swiped = true
+      setTimeout(function () { swiped = false }, 400)
+      show(dx < 0 ? cur + 1 : cur - 1)
+    }
+  }, { passive: true })
+
+  window.addEventListener('hashchange', function () { show(fromHash()) })
+  window.addEventListener('resize', fit)
+  fit()
+  show(fromHash())
+})()
+</script>
+</body>
+</html>

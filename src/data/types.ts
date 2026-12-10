@@ -37,12 +37,18 @@ export type Project = {
   description: Text
   bullets: Text[]
   metric: { value: Text; label: Text }
+  /** More headline numbers, shown on the featured card next to the metric. */
+  highlights?: { value: Text; label: Text }[]
   tech: string[]
   categories: Category[]
   image?: string
   /** Pixel art: scale the image without smoothing. */
   pixelated?: boolean
   art?: Art
+  /** A self-hosted video shown at the top of the details panel instead of the image. */
+  video?: { src: string; poster: string; captions?: string }
+  /** The newest or strongest work: shown first, on the wide card. */
+  featured?: boolean
   links: ProjectLink[]
   award?: Award
   /** Shown instead of a repository link when the code is private. */
