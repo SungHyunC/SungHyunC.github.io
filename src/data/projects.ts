@@ -63,7 +63,7 @@ export const projects: Project[] = [
     role: { en: 'Personal project', ko: '개인 프로젝트' },
     summary: {
       en: 'Flight software in C++20 that lands a small rocket hopper on its engine, with a Rust simulator, voter and ground station, all tested in software-in-the-loop simulation.',
-      ko: '소형 로켓 호퍼를 엔진 추력으로 착륙시키는 C++20 비행 소프트웨어입니다. Rust로 시뮬레이터, 보터, 지상국을 만들고 모두 SIL 시뮬레이션으로 검증했습니다.',
+      ko: '소형 로켓 호퍼를 엔진 추력으로 착륙시키는 C++20 비행 소프트웨어입니다. Rust로 시뮬레이터, 투표기, 지상국을 만들고 모두 SIL 시뮬레이션으로 검증했습니다.',
     },
     description: {
       en: 'The hopper lifts off, hovers at 20 m, diverts 50 m to a second pad and lands. The flight software sees only sensor packets and commands only an engine and a gimbal; an independent Rust 6-DoF simulator flies everything else, in lockstep at 1 kHz.',
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       },
       {
         en: 'Fault tolerance: three units of every sensor and three flight-software replicas voted bit for bit by a Rust voter. A weekly Monte Carlo flies 6,000 simulated flights in seven campaigns, and every one is safe.',
-        ko: '결함 허용: 모든 센서를 3중화하고, 비행 소프트웨어 복제본 3개를 Rust 보터가 비트 단위로 투표합니다. 매주 7개 캠페인으로 6,000회를 시뮬레이션 비행하는 몬테카를로에서 모든 비행이 안전했습니다.',
+        ko: '결함 허용: 모든 센서를 3중화하고, 비행 소프트웨어 복제본 3개를 Rust 투표기가 비트 단위로 투표합니다. 매주 7개 캠페인으로 6,000회를 시뮬레이션 비행하는 몬테카를로에서 모든 비행이 안전했습니다.',
       },
       {
         en: 'A 19-state navigation filter that is bit-identical in C++, Rust and Python: 233,097 replayed frames, 195/195 pairwise comparisons.',

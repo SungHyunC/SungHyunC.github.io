@@ -144,6 +144,17 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
     }
   }, [onClose])
 
+  const closeButton = (pos: string) => (
+    <button
+      ref={closeRef}
+      onClick={onClose}
+      aria-label={t(ui.close)}
+      className={`${pos} grid size-9 place-items-center rounded-full bg-black/50 text-white backdrop-blur transition hover:rotate-90 hover:bg-black/70`}
+    >
+      <X className="size-4" />
+    </button>
+  )
+
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
@@ -162,6 +173,8 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
         exit={{ y: 32, opacity: 0, scale: 0.98 }}
         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
       >
+        {/* A video frame has a clock and a mode badge in its top-right corner, so the close button sits in a bar above it. */}
+        {p.video && <div className="flex justify-end bg-[#16191E] px-3 py-2">{closeButton('')}</div>}
         <div className={`group relative overflow-hidden bg-slate-900 ${p.video ? 'aspect-video' : 'aspect-[16/8]'}`}>
           {p.video ? (
             <video
@@ -181,14 +194,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
             </>
           )}
-          <button
-            ref={closeRef}
-            onClick={onClose}
-            aria-label={t(ui.close)}
-            className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-black/50 text-white backdrop-blur transition hover:rotate-90 hover:bg-black/70"
-          >
-            <X className="size-4" />
-          </button>
+          {!p.video && closeButton('absolute right-4 top-4')}
           {!p.video && (
             <div className="absolute bottom-4 left-5 flex flex-wrap gap-2">
               {[p.period, p.role].map((x) => (
