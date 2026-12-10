@@ -29,6 +29,10 @@ Every text is a pair `{ en: '…', ko: '…' }`; no component needs to change.
   (put the file in `public/projects/`, 16:10 looks best) or a drawn `art`
   (`orbit`, `fly`, `traffic`, `ev`, `moa`). Keep `summary` to one or two sentences.
 - **Award tag:** set `award` on the project; it shows as a small gold tag above the title.
+- **Static project pages:** files under `public/projects/` are copied as they are. hoverslam's
+  overview video, poster and slides live in `public/projects/hoverslam/` and are linked from other
+  READMEs, so keep those paths (`hoverslam-overview.mp4`, `hoverslam-overview.vtt`, `poster.jpg`,
+  `slides/`).
 - **Resume:** put `resume.pdf` in `public/` and set `resume: 'resume.pdf'` in `profile`.
 
 `#projects` opens the Projects tab directly, and `?lang=ko` opens the Korean version.

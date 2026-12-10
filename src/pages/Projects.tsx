@@ -16,7 +16,8 @@ function Thumb({ p }: { p: Project }) {
         src={asset(p.image)}
         alt=""
         loading="lazy"
-        className={`${zoom} object-cover ${p.pixelated ? '[image-rendering:pixelated]' : ''}`}
+        // A video poster is a whole frame with text in it, so it is shown uncropped on its own dark ground.
+        className={`${zoom} ${p.video ? 'bg-[#16191E] object-contain' : 'object-cover'} ${p.pixelated ? '[image-rendering:pixelated]' : ''}`}
       />
     )
   return <div className={zoom}>{p.art && <ProjectArt art={p.art} animate />}</div>
@@ -64,7 +65,9 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }
   const { t } = useLang()
   // Award projects with a photo get the wide card. Drawn art is composed for 16:10 and would be
   // cropped in the wide card's tall thumbnail, so those keep the normal card (with the gold ring).
-  const wide = !!p.award && !p.art
+  // The featured project gets a full-row card with its video frame beside the text.
+  const hero = !!p.featured && !p.art
+  const wide = (!!p.award || hero) && !p.art
   return (
     <Card
       layout
@@ -73,7 +76,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -6 }}
-      className={`card-hover group flex flex-col overflow-hidden ${p.award ? 'award-glow' : ''} ${wide ? 'lg:col-span-2' : ''}`}
+      className={`card-hover group flex flex-col overflow-hidden ${p.award ? 'award-glow' : ''} ${hero ? 'sm:col-span-2 lg:col-span-3' : wide ? 'lg:col-span-2' : ''}`}
     >
       {p.award && <AwardRing />}
       <button
@@ -81,10 +84,13 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }
         className={`flex flex-1 flex-col text-left ${wide ? 'lg:flex-row' : ''}`}
         aria-label={`${p.title} · ${t(ui.details)}`}
       >
-        <div className={`relative aspect-[16/10] overflow-hidden bg-slate-900 ${wide ? 'lg:aspect-auto lg:w-[54%] lg:shrink-0' : ''}`}>
+        <div className={`relative aspect-[16/10] overflow-hidden bg-slate-900 ${hero ? 'lg:aspect-auto lg:w-[58%] lg:shrink-0' : wide ? 'lg:aspect-auto lg:w-[54%] lg:shrink-0' : ''}`}>
           <Thumb p={p} />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent" />
-          <span className="absolute left-3 top-3 whitespace-nowrap rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+          {/* a video frame has its title at the top, so the date sits at the bottom there */}
+          <span
+            className={`absolute left-3 whitespace-nowrap rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur ${p.video ? 'bottom-3' : 'top-3'}`}
+          >
             {t(p.period)}
           </span>
         </div>
@@ -99,6 +105,13 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }
             <span className="shrink-0 whitespace-nowrap text-xl font-extrabold text-gradient">{t(p.metric.value)}</span>
             <span className="text-xs leading-snug text-faint text-balance">{t(p.metric.label)}</span>
           </div>
+          {hero &&
+            p.highlights?.map((h) => (
+              <div key={h.label.en} className="flex items-baseline gap-2">
+                <span className="shrink-0 whitespace-nowrap text-xl font-extrabold text-gradient">{t(h.value)}</span>
+                <span className="text-xs leading-snug text-faint text-balance">{t(h.label)}</span>
+              </div>
+            ))}
           <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
             {p.tech.slice(0, 4).map((n) => (
               <TechChip key={n} name={n} />
@@ -149,9 +162,25 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
         exit={{ y: 32, opacity: 0, scale: 0.98 }}
         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
       >
-        <div className="group relative aspect-[16/8] overflow-hidden bg-slate-900">
-          <Thumb p={p} />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className={`group relative overflow-hidden bg-slate-900 ${p.video ? 'aspect-video' : 'aspect-[16/8]'}`}>
+          {p.video ? (
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={asset(p.video.poster)}
+              className="h-full w-full bg-black object-contain"
+            >
+              <source src={asset(p.video.src)} type="video/mp4" />
+              {/* Captions are burned into the picture; the track is there for assistive tech, off by default. */}
+              {p.video.captions && <track kind="captions" src={asset(p.video.captions)} srcLang="en" label="English" />}
+            </video>
+          ) : (
+            <>
+              <Thumb p={p} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            </>
+          )}
           <button
             ref={closeRef}
             onClick={onClose}
@@ -160,13 +189,15 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
           >
             <X className="size-4" />
           </button>
-          <div className="absolute bottom-4 left-5 flex flex-wrap gap-2">
-            {[p.period, p.role].map((x) => (
-              <span key={x.en} className="whitespace-nowrap rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
-                {t(x)}
-              </span>
-            ))}
-          </div>
+          {!p.video && (
+            <div className="absolute bottom-4 left-5 flex flex-wrap gap-2">
+              {[p.period, p.role].map((x) => (
+                <span key={x.en} className="whitespace-nowrap rounded-full border border-white/20 bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur">
+                  {t(x)}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="space-y-6 p-6 sm:p-8">
@@ -186,6 +217,16 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
           )}
 
           <div>
+            {/* With a video on top, the period and role move out of the picture. */}
+            {p.video && (
+              <div className="mb-3 flex flex-wrap gap-2">
+                {[p.period, p.role].map((x) => (
+                  <span key={x.en} className="whitespace-nowrap rounded-full border border-line px-2.5 py-1 text-xs font-medium text-muted">
+                    {t(x)}
+                  </span>
+                ))}
+              </div>
+            )}
             <h3 id={`${p.id}-title`} className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               {p.title}
             </h3>

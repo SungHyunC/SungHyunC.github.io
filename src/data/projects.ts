@@ -53,6 +53,70 @@ export const kuAiAward: Award = {
 
 export const projects: Project[] = [
   {
+    id: 'hoverslam',
+    title: 'hoverslam',
+    subtitle: {
+      en: 'Propulsive-landing flight software, tested in software-in-the-loop simulation',
+      ko: '추진 착륙 비행 소프트웨어, SIL(software-in-the-loop) 시뮬레이션으로 검증',
+    },
+    period: { en: 'Dec 2026', ko: '2026년 12월' },
+    role: { en: 'Personal project', ko: '개인 프로젝트' },
+    summary: {
+      en: 'Flight software in C++20 that lands a small rocket hopper on its engine, with a Rust simulator, voter and ground station, all tested in software-in-the-loop simulation.',
+      ko: '소형 로켓 호퍼를 엔진 추력으로 착륙시키는 C++20 비행 소프트웨어입니다. Rust로 시뮬레이터, 보터, 지상국을 만들고 모두 SIL 시뮬레이션으로 검증했습니다.',
+    },
+    description: {
+      en: 'The hopper lifts off, hovers at 20 m, diverts 50 m to a second pad and lands. The flight software sees only sensor packets and commands only an engine and a gimbal; an independent Rust 6-DoF simulator flies everything else, in lockstep at 1 kHz.',
+      ko: '호퍼가 이륙해 20 m에서 호버링하고, 50 m 떨어진 두 번째 패드로 이동해 착륙합니다. 비행 소프트웨어는 센서 패킷만 보고 엔진과 짐벌만 제어하며, 나머지는 독립된 Rust 6자유도 시뮬레이터가 1 kHz 록스텝으로 비행시킵니다.',
+    },
+    bullets: [
+      {
+        en: 'Precision landing in wind, in simulation: 200/200 simulated landings passed the gate in Dryden turbulence with dispersed mass, thrust and sensor biases; the worst miss was 0.30 m.',
+        ko: '바람 속 정밀 착륙(시뮬레이션): 드라이든 난류에 질량·추력·센서 바이어스를 분산시킨 조건에서 시뮬레이션 착륙 200/200회가 기준을 통과했고, 최대 오차는 0.30 m였습니다.',
+      },
+      {
+        en: 'Fault tolerance: three units of every sensor and three flight-software replicas voted bit for bit by a Rust voter. A weekly Monte Carlo flies 6,000 simulated flights in seven campaigns, and every one is safe.',
+        ko: '결함 허용: 모든 센서를 3중화하고, 비행 소프트웨어 복제본 3개를 Rust 보터가 비트 단위로 투표합니다. 매주 7개 캠페인으로 6,000회를 시뮬레이션 비행하는 몬테카를로에서 모든 비행이 안전했습니다.',
+      },
+      {
+        en: 'A 19-state navigation filter that is bit-identical in C++, Rust and Python: 233,097 replayed frames, 195/195 pairwise comparisons.',
+        ko: '19상태 항법 필터가 C++, Rust, Python에서 비트 단위로 동일합니다. 재생 프레임 233,097개, 쌍별 비교 195/195.',
+      },
+      {
+        en: 'C++20 flight software at 100 Hz with no allocation in flight; one message definition generates the C++ and Rust codecs for CCSDS packets over UDP.',
+        ko: 'C++20 비행 소프트웨어는 100 Hz로 돌며 비행 중 메모리 할당이 없고, 메시지 정의 하나로 UDP 위 CCSDS 패킷용 C++·Rust 코덱을 생성합니다.',
+      },
+    ],
+    metric: {
+      value: { en: '200/200', ko: '200/200' },
+      label: { en: 'simulated precision landings in wind · worst miss 0.30 m', ko: '바람 속 정밀 착륙(시뮬레이션) · 최대 오차 0.30 m' },
+    },
+    highlights: [
+      {
+        value: { en: '6,000', ko: '6,000' },
+        label: { en: 'Monte Carlo flights a week in simulation, every one safe', ko: '매주 시뮬레이션 몬테카를로 비행, 모두 안전' },
+      },
+      {
+        value: { en: '195/195', ko: '195/195' },
+        label: { en: 'navigation-filter comparisons bit-identical across C++, Rust and Python', ko: 'C++·Rust·Python 항법 필터 비교 모두 비트 단위 일치' },
+      },
+    ],
+    tech: ['C++20', 'Rust', 'TypeScript', 'Python'],
+    categories: ['rl'],
+    image: 'projects/hoverslam/poster.jpg',
+    video: {
+      src: 'projects/hoverslam/hoverslam-overview.mp4',
+      poster: 'projects/hoverslam/poster.jpg',
+      captions: 'projects/hoverslam/hoverslam-overview.vtt',
+    },
+    featured: true,
+    links: [
+      { kind: 'repo', label: { en: 'Repository', ko: '저장소' }, href: `${GH}/hoverslam` },
+      { kind: 'video', label: { en: 'Overview video', ko: '개요 영상' }, href: 'projects/hoverslam/hoverslam-overview.mp4' },
+      { kind: 'page', label: { en: 'Slides', ko: '슬라이드' }, href: 'projects/hoverslam/slides/' },
+    ],
+  },
+  {
     id: 'video2urdf',
     title: 'Video2URDF',
     subtitle: { en: 'One phone video in, a measured robot model out', ko: '휴대폰 영상 한 편으로 측정한 로봇 모델 만들기' },

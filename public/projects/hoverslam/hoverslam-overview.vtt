@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.000
+hoverslam: flight software for a
+propulsive landing, tested in simulation
+
+00:00:05.000 --> 00:00:09.000
+A Rust 6-DoF simulator at 1 kHz is the
+clock master, in lockstep with fsw
+
+00:00:09.000 --> 00:00:13.000
+Flight software: C++20 at 100 Hz,
+with no allocation in flight
+
+00:00:13.000 --> 00:00:17.000
+Navigation: a 19-state EKF, bit-identical
+in C++, Rust and Python
+
+00:00:17.000 --> 00:00:21.000
+A Rust voter for triplex fsw, and a Rust
+ground station with a TS dashboard
+
+00:00:21.000 --> 00:00:25.500
+Crosswind, seed 1: lift off from LP-1,
+divert 50 m and land on TP-1
+
+00:00:25.500 --> 00:00:30.000
+The wind blows across the divert;
+fsw sees only sensor packets
+
+00:00:30.000 --> 00:00:34.500
+It lands 0.075 m from the pad centre,
+touching down at 0.51 m/s
+
+00:00:34.500 --> 00:00:39.000
+Stage 2: all 50 crosswind seeds land,
+median 0.1 m, worst 0.29 m off
+
+00:00:39.000 --> 00:00:44.000
+The same flight on the ground station,
+replayed from its recording
+
+00:00:44.000 --> 00:00:49.000
+Recorded live, replayed here at 4x
+real time in the real dashboard
+
+00:00:49.000 --> 00:00:53.500
+Case S7: one of three GNSS receivers
+ramps away over 20 s
+
+00:00:53.500 --> 00:00:58.000
+fsw isolates it 4.9 s after onset
+and flies on with the other two
+
+00:00:58.000 --> 00:01:02.000
+Over the campaign: median 4.7 s,
+worst 5.6 s; this flight lands on target
+
+00:01:02.000 --> 00:01:12.000
+The ground station's sensor view: the
+receiver's test statistic, then isolation
+
+00:01:12.000 --> 00:01:18.000
+Triplex: three fsw replicas, voted bit
+for bit every cycle; B crashes at 16 s
+
+00:01:18.000 --> 00:01:24.000
+The voter isolates B; the flight is the
+simplex flight, bit for bit
+
+00:01:24.000 --> 00:01:33.000
+The ground station's voter view marks
+replica B isolated, A and C agreeing
+
+00:01:33.000 --> 00:01:38.000
+The weekly run: 6,000 flights in 7
+campaigns, and every one is safe
+
+00:01:38.000 --> 00:01:43.000
+Each clears its gate on the 95 % lower
+bound of the safe rate
+
+00:01:43.000 --> 00:01:51.000
+Relay faults: 869 safe of 1000 in stage 2,
+then 896, then 1000 of 1000
+
+00:01:51.000 --> 00:01:55.500
+The voter adds a median 126 µs to a
+10 ms cycle; 99th percentile 148 µs
+
+00:01:55.500 --> 00:02:00.000
+fsw's worst cycle with management on:
+343 µs of its 10 ms budget
+
+00:02:00.000 --> 00:02:05.000
+FDIR-10's 50 s had about 2 s of margin;
+100 flights found two past it, all safe
+
+00:02:05.000 --> 00:02:10.000
+An unbounded rule turned one height fault
+into a 10-16 m/s impact; it is bounded now
+
+00:02:10.000 --> 00:02:15.000
+A bit flip landed on a word rewritten
+every cycle: a test that tested nothing
+
+00:02:15.000 --> 00:02:20.000
+A slow CRC check lost events on CI's
+208 KB buffer; a 4 MB buffer hid it
+
+00:02:20.500 --> 00:02:25.500
+github.com/SungHyunC/hoverslam
+
+00:02:25.500 --> 00:02:30.000
+Every number here is from the README
+or the weekly run's records
