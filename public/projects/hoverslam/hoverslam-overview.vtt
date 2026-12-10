@@ -34,7 +34,7 @@ touching down at 0.51 m/s
 
 00:00:34.500 --> 00:00:39.000
 Stage 2: all 50 crosswind seeds land,
-median 0.1 m, worst 0.29 m off
+median 0.10 m, worst 0.29 m off
 
 00:00:39.000 --> 00:00:44.000
 The same flight on the ground station,
@@ -77,8 +77,7 @@ The weekly run: 6,000 flights in 7
 campaigns, and every one is safe
 
 00:01:38.000 --> 00:01:43.000
-Each clears its gate on the 95 % lower
-bound of the safe rate
+Each clears its gate
 
 00:01:43.000 --> 00:01:51.000
 Relay faults: 869 safe of 1000 in stage 2,
