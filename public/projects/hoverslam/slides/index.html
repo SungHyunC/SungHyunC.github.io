@@ -153,6 +153,10 @@ body { -webkit-tap-highlight-color: transparent; }
 .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 .home { color: #8C96A1; text-decoration: none; padding: 0 10px 0 6px; border-left: 1px solid #2C323B; }
 .home:hover { color: #ECEEF1; }
+/* While a clip plays, the bar fades after 2 s of a still pointer so it does not cover the readouts.
+   It is hidden from sight only: it keeps its place in the focus order and shows when focused. */
+.bar.idle { opacity: 0; }
+.bar.idle:has(:focus-visible) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .deck > section[data-transition="fade"], .deck > section[data-transition="fade"].on { transition: none; }
   .card, .stat { animation: none !important; }
@@ -433,6 +437,23 @@ body { -webkit-tap-highlight-color: transparent; }
       show(dx < 0 ? cur + 1 : cur - 1)
     }
   }, { passive: true })
+
+  // The bar fades while the current slide's video plays and the pointer has been still for 2 s;
+  // pointer movement, a key, or the video pausing or ending brings it back.
+  var bar = document.getElementById('bar')
+  var idleTimer = null
+  function playing() {
+    return cur >= 0 && Array.prototype.some.call(slides[cur].querySelectorAll('video'), function (v) { return !v.paused && !v.ended })
+  }
+  function wake() {
+    bar.classList.remove('idle')
+    clearTimeout(idleTimer)
+    if (playing()) idleTimer = setTimeout(function () { if (playing()) bar.classList.add('idle') }, 2000)
+  }
+  ;['pointermove', 'pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, wake, true) })
+  deck.querySelectorAll('video').forEach(function (v) {
+    ['play', 'pause', 'ended'].forEach(function (t) { v.addEventListener(t, wake) })
+  })
 
   window.addEventListener('hashchange', function () { show(fromHash()) })
   window.addEventListener('resize', fit)
