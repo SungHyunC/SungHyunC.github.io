@@ -173,7 +173,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
         exit={{ y: 32, opacity: 0, scale: 0.98 }}
         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
       >
-        {/* A video frame has a clock and a mode badge in its top-right corner, so the close button sits in a bar above it. */}
+        {/* A video frame has a clock in its top-right corner, so the close button sits in a bar above it. */}
         {p.video && <div className="flex justify-end bg-[#16191E] px-3 py-2">{closeButton('')}</div>}
         <div className={`group relative overflow-hidden bg-slate-900 ${p.video ? 'aspect-video' : 'aspect-[16/8]'}`}>
           {p.video ? (
