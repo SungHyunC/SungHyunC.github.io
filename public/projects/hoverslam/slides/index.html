@@ -456,6 +456,18 @@ body { -webkit-tap-highlight-color: transparent; }
     clearTimeout(idleTimer)
     if (playing()) idleTimer = setTimeout(function () { if (playing() && !overBar) bar.classList.add('idle') }, 2000)
   }
+  // A tap on the faded bar only wakes it. Its pointerdown hits what is under the faded bar, but the
+  // browser hit-tests the tap's click after the bar is back, so that click is cancelled. Registered on
+  // window, this runs before the document-level wake. A pointerdown that finds the bar tappable
+  // (shown, or kept shown by keyboard focus) clears the guard, and a click not made by a pointer
+  // (Enter or Space: detail 0) is never cancelled.
+  var wokeAt = -1e9
+  window.addEventListener('pointerdown', function (e) {
+    wokeAt = getComputedStyle(bar).pointerEvents === 'none' ? e.timeStamp : -1e9
+  }, true)
+  bar.addEventListener('click', function (e) {
+    if (e.detail > 0 && e.timeStamp - wokeAt < 1000) { e.preventDefault(); e.stopPropagation() }
+  }, true)
   ;['pointermove', 'pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, wake, true) })
   deck.querySelectorAll('video').forEach(function (v) {
     ['play', 'pause', 'ended'].forEach(function (t) { v.addEventListener(t, wake) })
