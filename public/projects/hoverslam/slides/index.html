@@ -454,7 +454,7 @@ body { -webkit-tap-highlight-color: transparent; }
   function wake() {
     bar.classList.remove('idle')
     clearTimeout(idleTimer)
-    if (playing()) idleTimer = setTimeout(function () { if (playing() && !overBar && !bar.matches(':hover')) bar.classList.add('idle') }, 2000)
+    if (playing()) idleTimer = setTimeout(function () { if (playing() && !overBar) bar.classList.add('idle') }, 2000)
   }
   ;['pointermove', 'pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, wake, true) })
   deck.querySelectorAll('video').forEach(function (v) {
