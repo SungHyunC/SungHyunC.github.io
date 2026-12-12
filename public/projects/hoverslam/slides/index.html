@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&amp;display=swap">
 <style>
 /* ---- deck.css, verbatim ---- */
-/* hoverslam deck: shared look. Background matches the media frames (#16191E). */
+/* hoverslam deck: shared look. Background matches the charts' frames (#16191E); the 3D clips fill their slides. */
 section {
   background: #16191E;
   color: #ECEEF1;
@@ -153,9 +153,15 @@ body { -webkit-tap-highlight-color: transparent; }
 .count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
 .home { color: #8C96A1; text-decoration: none; padding: 0 10px 0 6px; border-left: 1px solid #2C323B; }
 .home:hover { color: #ECEEF1; }
+/* While a clip plays, the bar fades after 2 s of a still pointer so it does not cover the readouts.
+   Faded, it takes no taps or clicks (a tap wakes it instead); it keeps its place in the focus order
+   and shows, and takes clicks again, when focused. */
+.bar.idle { opacity: 0; pointer-events: none; }
+.bar.idle:has(:focus-visible) { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   .deck > section[data-transition="fade"], .deck > section[data-transition="fade"].on { transition: none; }
   .card, .stat { animation: none !important; }
+  .bar { transition: none; }
 }
 </style>
 </head>
@@ -187,7 +193,7 @@ body { -webkit-tap-highlight-color: transparent; }
 <p class="small">Captions on screen, no sound</p>
 </div>
 </div>
-<div class="foot"><p class="src">Rendered from real SIL flights: the simulator’s truth and the ground station’s own recordings</p><div class="pg"></div></div>
+<div class="foot"><p class="src">Rendered from real SIL flights: the simulator’s truth and the ground station’s own recordings; in 3D, plume, dust and look are illustrative</p><div class="pg"></div></div>
 </section>
 <section id="vehicle" class="content" data-transition="fade">
 <h2 class="head">A small hopper, flown entirely in software</h2>
@@ -234,7 +240,7 @@ body { -webkit-tap-highlight-color: transparent; }
 <div class="foot"><p class="src">Source: README, Stages 1–3 and Roadmap</p><div class="pg"></div></div>
 </section>
 <section id="landing" class="bleed" data-transition="fade">
-<video class="full" src="../media/render-crosswind.mp4" poster="../media/render-crosswind-divert.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="Render of a precision landing in a 6 m/s crosswind, seed 1, at 2× real time: the hopper lifts off from LP-1, diverts 50 m and lands on TP-1, shown from the side and from above, with height and speed traces and the flight-mode timeline"></video>
+<video class="full" src="../media/render-crosswind.mp4" poster="../media/render-crosswind-divert.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="3D render of a precision landing in a 6 m/s mean crosswind with turbulence, seed 1, in real time: the hopper lifts off from LP-1, diverts 50 m and lands on TP-1, seen by a tracking camera, a wide camera and a pad-level camera at TP-1, with the flight mode, gear height, speed, thrust, distance to TP-1 and wind at the vehicle from the simulator’s truth; plume, dust and the look of the scene are illustrative"></video>
 </section>
 <section id="accuracy" class="content" data-transition="fade">
 <h2 class="head">Every seed lands on the pad</h2>
@@ -274,13 +280,13 @@ body { -webkit-tap-highlight-color: transparent; }
 <div class="foot"><p class="src">Source: README § Stage 3, Fault tolerance</p><div class="pg"></div></div>
 </section>
 <section id="sensor" class="bleed" data-transition="fade">
-<video class="full" src="../media/render-s7.mp4" poster="../media/render-s7-isolated.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="Render of case S7, seed 1, at 2× real time: GNSS receiver B of three drifts away during the divert; its test statistic crosses the isolation threshold and it is isolated 4.95 s after onset, while the hopper flies on and lands on TP-1"></video>
+<video class="full" src="../media/render-s7.mp4" poster="../media/render-s7-isolated.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="3D render of case S7, seed 1, in real time: GNSS receiver B of three drifts away during the divert; a panel shows each receiver’s test statistic against the isolation threshold, as the ground station received it, and fsw isolates receiver B 4.95 s after onset, while the hopper flies on and lands on TP-1; plume, dust and the look of the scene are illustrative"></video>
 </section>
 <section id="latency" class="bleed" data-transition="fade">
 <img class="full" src="../media/04-detection-latency.png" alt="Chart, detection latency per catalogue case on a log scale from fault onset to isolation: from about 0.02 s for an IMU returning 1e300 or an altimeter NaN, to seconds for slow receiver ramps (S7 median 4.7 s), to 42.3 s at the median for every receiver drifting together (C1), with the detected and flown count of each case">
 </section>
 <section id="triplex" class="bleed" data-transition="fade">
-<video class="full" src="../media/render-x1.mp4" poster="../media/render-x1-overlay.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="Render of triplex case X1, seed 1, at 2× real time: fsw replica B crashes in the divert and is isolated, replicas A and C fly on, and the trajectory lies on the fault-free simplex flight of the same seed through to the landing on TP-1"></video>
+<video class="full" src="../media/render-x1.mp4" poster="../media/render-x1-overlay.png" playsinline controls muted preload="metadata" data-start="auto" aria-label="3D render of triplex case X1, seed 1, in real time: fsw replica B crashes in the divert and the voter isolates it in the same frame, replicas A and C fly on and the hopper lands on TP-1; its truth is identical, bit for bit, to the fault-free simplex flight of the same seed; plume, dust and the look of the scene are illustrative"></video>
 </section>
 <section id="campaigns" class="bleed" data-transition="fade">
 <img class="full" src="../media/01-campaigns.png" alt="Chart, seven stage-3 campaigns with every flight safe, each with the one-sided 95 % lower bound on its safe fraction: sensor faults 3,000/3,000 (99.90 %, gate 99 %), second fault 300/300 (99.01 %, gate 97 %), relay faults 1,000/1,000 (99.70 %, gate 98 %), fault-free control 1,000/1,000 (99.70 %), common drift C1 100/100 (97.05 %), pad cases 100/100 (97.05 %, all refused LAUNCH), triplex 500/500 (99.40 %, truth identical in all 500)">
@@ -433,6 +439,39 @@ body { -webkit-tap-highlight-color: transparent; }
       show(dx < 0 ? cur + 1 : cur - 1)
     }
   }, { passive: true })
+
+  // The bar fades while the current slide's video plays and the pointer has been still for 2 s,
+  // but not while the pointer rests on the bar; pointer movement, a key, or the video pausing or
+  // ending brings it back.
+  var bar = document.getElementById('bar')
+  var idleTimer = null
+  var overBar = false
+  bar.addEventListener('pointerenter', function () { overBar = true })
+  bar.addEventListener('pointerleave', function () { overBar = false })
+  function playing() {
+    return cur >= 0 && Array.prototype.some.call(slides[cur].querySelectorAll('video'), function (v) { return !v.paused && !v.ended })
+  }
+  function wake() {
+    bar.classList.remove('idle')
+    clearTimeout(idleTimer)
+    if (playing()) idleTimer = setTimeout(function () { if (playing() && !overBar) bar.classList.add('idle') }, 2000)
+  }
+  // A tap on the faded bar only wakes it. Its pointerdown hits what is under the faded bar, but the
+  // browser hit-tests the tap's click after the bar is back, so that click is cancelled. Registered on
+  // window, this runs before the document-level wake. A pointerdown that finds the bar tappable
+  // (shown, or kept shown by keyboard focus) clears the guard, and a click not made by a pointer
+  // (Enter or Space: detail 0) is never cancelled.
+  var wokeAt = -1e9
+  window.addEventListener('pointerdown', function (e) {
+    wokeAt = getComputedStyle(bar).pointerEvents === 'none' ? e.timeStamp : -1e9
+  }, true)
+  bar.addEventListener('click', function (e) {
+    if (e.detail > 0 && e.timeStamp - wokeAt < 1000) { e.preventDefault(); e.stopPropagation() }
+  }, true)
+  ;['pointermove', 'pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, wake, true) })
+  deck.querySelectorAll('video').forEach(function (v) {
+    ['play', 'pause', 'ended'].forEach(function (t) { v.addEventListener(t, wake) })
+  })
 
   window.addEventListener('hashchange', function () { show(fromHash()) })
   window.addEventListener('resize', fit)
