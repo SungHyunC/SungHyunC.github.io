@@ -84,6 +84,7 @@ export const ui = {
     code: { en: 'Code', ko: '코드' },
   },
   privateCode: { en: 'Private code', ko: '비공개 코드' },
+  repositories: { en: 'Source repositories', ko: '소스 코드 저장소' },
   details: { en: 'Details', ko: '자세히' },
   close: { en: 'Close', ko: '닫기' },
   statProjects: { en: 'projects', ko: '프로젝트' },

@@ -1,6 +1,7 @@
 import type { Award, Category, Project, Text } from './types'
 
 const GH = 'https://github.com/SungHyunC'
+const fieldFleetScenarios = `${GH}/fieldfleet-scenarios`
 
 export const categories: { id: 'all' | Category; label: Text }[] = [
   { id: 'all', label: { en: 'All', ko: '전체' } },
@@ -114,6 +115,100 @@ export const projects: Project[] = [
       { kind: 'repo', label: { en: 'Repository', ko: '저장소' }, href: `${GH}/hoverslam` },
       { kind: 'video', label: { en: 'Overview video', ko: '개요 영상' }, href: 'projects/hoverslam/hoverslam-overview.mp4' },
       { kind: 'page', label: { en: 'Slides', ko: '슬라이드' }, href: 'projects/hoverslam/slides/' },
+    ],
+  },
+  {
+    id: 'fieldfleet',
+    title: 'FieldFleet',
+    subtitle: { en: 'Multi-drone survey coordination in ROS 2', ko: 'ROS 2 기반 다중 드론 구역 조사 시뮬레이션' },
+    period: { en: 'Dec 2026', ko: '2026년 12월' },
+    role: { en: 'Personal project', ko: '개인 프로젝트' },
+    summary: {
+      en: 'Three simulated drones survey a grid. When one fails, the fleet reassigns its work and finishes the survey. Watch the 3D replay.',
+      ko: '가상 드론 세 대가 격자를 조사합니다. 한 대에 고장이 나면 남은 드론이 작업을 넘겨받아 조사를 마칩니다. 3D 리플레이로 과정을 볼 수 있습니다.',
+    },
+    description: {
+      en: 'I built a ROS 2 simulation to test how a drone fleet recovers from a failure mid-survey. In the seed 42 replay, three drones set out, all nine cells were surveyed, and both surviving drones landed.',
+      ko: '조사 도중 드론에 고장이 나면 임무를 어떻게 이어갈 수 있는지 시험하는 ROS 2 시뮬레이션을 만들었습니다. 시드 42 리플레이에서는 드론 세 대가 출발해 9개 셀을 모두 조사했고, 남은 두 대는 착륙했습니다.',
+    },
+    bullets: [
+      {
+        en: 'At 10.0 s, drone 1 fails with 3 of 9 cells surveyed. Drone 0 takes over tasks 1, 4 and 7. Both surviving drones land by 33.0 s.',
+        ko: '10.0초에 9개 셀 중 3개를 조사한 상태에서 1번 드론에 고장이 납니다. 0번 드론이 작업 1·4·7번을 넘겨받고, 33.0초까지 남은 두 대가 착륙합니다.',
+      },
+      {
+        en: 'The 35-second Blender replay uses 67 logged frames, with interpolated positions, illustrative airframes and attitudes, and a two-second hold at the end.',
+        ko: '35초짜리 Blender 리플레이는 로그 프레임 67개를 바탕으로 위치를 보간하고, 기체 외형과 자세는 시각화용으로 표현했습니다. 마지막 장면은 2초간 유지됩니다.',
+      },
+      {
+        en: 'Verification covers 29 C++ unit tests, 23 analysis tests and 15 launch tests across seeds 7, 42 and 101.',
+        ko: 'C++ 단위 테스트 29개, 분석 테스트 23개, 시드 7·42·101에 걸친 실행 테스트 15개로 검증했습니다.',
+      },
+    ],
+    metric: {
+      value: { en: '17.5 s', ko: '17.5초' },
+      label: { en: 'to survey all 9 cells in the seed 42 simulation', ko: '시드 42 시뮬레이션에서 9개 셀 전체 조사 완료' },
+    },
+    tech: ['ROS 2 Jazzy', 'C++17', 'Python', 'Blender', 'GitHub Actions'],
+    categories: ['rl'],
+    image: 'projects/fieldfleet/poster.webp',
+    video: {
+      src: 'projects/fieldfleet/fieldfleet-seed42-replay.mp4',
+      poster: 'projects/fieldfleet/poster.webp',
+      label: { en: 'FieldFleet 3D survey replay, seed 42', ko: 'FieldFleet 3D 구역 조사 리플레이, 시드 42' },
+    },
+    links: [
+      { kind: 'repo', label: { en: 'Integration repository', ko: '통합 저장소' }, href: fieldFleetScenarios },
+    ],
+    repositories: [
+      {
+        name: 'fieldfleet-scenarios',
+        href: fieldFleetScenarios,
+        description: {
+          en: 'Main integration in ROS 2 Jazzy. YAML scenarios and launch_testing run on GitHub Actions for all three seeds.',
+          ko: 'ROS 2 Jazzy 기반 통합 프로젝트입니다. YAML 시나리오와 launch_testing으로 세 시드를 GitHub Actions에서 검증합니다.',
+        },
+      },
+      {
+        name: 'fieldfleet-sim',
+        href: `${GH}/fieldfleet-sim`,
+        description: {
+          en: 'Deterministic C++17 kinematics for multiple drones, with speed and yaw-rate limits and seeded fault injection.',
+          ko: '여러 드론의 운동을 결정론적으로 계산하는 C++17 시뮬레이터입니다. 속도와 요 회전율을 제한하고 시드에 따라 고장을 주입합니다.',
+        },
+      },
+      {
+        name: 'fieldfleet-planner',
+        href: `${GH}/fieldfleet-planner`,
+        description: {
+          en: 'A* routes around no-fly cells and checks path costs against Dijkstra’s algorithm.',
+          ko: 'A*로 비행 금지 셀을 우회하고, 경로 비용을 다익스트라 알고리즘 결과와 비교합니다.',
+        },
+      },
+      {
+        name: 'fieldfleet-behavior',
+        href: `${GH}/fieldfleet-behavior`,
+        description: {
+          en: 'Per-drone mission state machine for takeoff, transit, survey, hold, return, landing and failure.',
+          ko: '드론별 상태 머신이 이륙, 이동, 조사, 대기, 복귀, 착륙, 고장 상태를 관리합니다.',
+        },
+      },
+      {
+        name: 'fieldfleet-coordinator',
+        href: `${GH}/fieldfleet-coordinator`,
+        description: {
+          en: 'Partitions the grid, reassigns unfinished tasks on failure and monitors sampled 3D separation.',
+          ko: '조사 격자를 나누고, 고장 시 미완료 작업을 재배정하며, 표본 시점마다 드론 간 3D 거리를 확인합니다.',
+        },
+      },
+      {
+        name: 'fieldfleet-analysis',
+        href: `${GH}/fieldfleet-analysis`,
+        description: {
+          en: 'Python tools turn SQLite3/CDR rosbag2 logs into trajectory plots, tables and event timelines.',
+          ko: 'Python으로 SQLite3/CDR 형식의 rosbag2 로그를 비행 궤적 그래프, 표, 이벤트 타임라인으로 변환합니다.',
+        },
+      },
     ],
   },
   {
@@ -736,4 +831,4 @@ export const projects: Project[] = [
   },
 ]
 
-export const projectById = (id: string) => projects.find((p) => p.id === id)!
+export const projectById = (id: string) => projects.find((p) => p.id === id)

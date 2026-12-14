@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, CirclePlay, GitMerge, Globe, Lock, Medal, Trophy, X } from 'lucide-react'
 import { categories, projectById, projects } from '../data/projects'
@@ -9,7 +9,7 @@ import { asset, AwardRing, AwardTag, Card, fade, GithubIcon, nb } from '../compo
 import { ProjectArt } from '../components/ProjectArt'
 
 function Thumb({ p }: { p: Project }) {
-  const zoom = 'h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]'
+  const zoom = p.video && !p.featured ? 'h-full w-full' : 'h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.05]'
   if (p.image)
     return (
       <img
@@ -59,15 +59,44 @@ function Links({ p, size = 'sm' }: { p: Project; size?: 'sm' | 'md' }) {
   )
 }
 
+function Repositories({ repositories }: { repositories: NonNullable<Project['repositories']> }) {
+  const { t } = useLang()
+  return (
+    <section className="space-y-3">
+      <h4 className="font-bold">{t(ui.repositories)}</h4>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {repositories.map((repo) => (
+          <li key={repo.href}>
+            <a
+              href={repo.href}
+              target="_blank"
+              rel="noreferrer"
+              className="group block h-full rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-accent/60"
+            >
+              <span className="flex items-center gap-2 text-sm font-semibold group-hover:text-accent">
+                <GithubIcon className="size-3.5 shrink-0" />
+                {repo.name}
+                <ArrowUpRight aria-hidden="true" className="ml-auto size-3.5 shrink-0 text-faint" />
+              </span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-muted">{t(repo.description)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 /* ---------------- card ---------------- */
 
-function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }) {
+function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string, trigger: HTMLButtonElement) => void }) {
   const { t } = useLang()
   // Award projects with a photo get the wide card. Drawn art is composed for 16:10 and would be
   // cropped in the wide card's tall thumbnail, so those keep the normal card (with the gold ring).
   // The featured project gets a full-row card with its video frame beside the text.
   const hero = !!p.featured && !p.art
   const wide = (!!p.award || hero) && !p.art
+  const datePosition = p.video ? (hero ? 'bottom-3 left-3' : 'bottom-3 right-3') : 'left-3 top-3'
   return (
     <Card
       layout
@@ -80,7 +109,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }
     >
       {p.award && <AwardRing />}
       <button
-        onClick={() => onOpen(p.id)}
+        onClick={(e) => onOpen(p.id, e.currentTarget)}
         className={`flex flex-1 flex-col text-left ${wide ? 'lg:flex-row' : ''}`}
         aria-label={`${p.title} · ${t(ui.details)}`}
       >
@@ -89,7 +118,7 @@ function ProjectCard({ p, onOpen }: { p: Project; onOpen: (id: string) => void }
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/45 to-transparent" />
           {/* a video frame has its title at the top, so the date sits at the bottom there */}
           <span
-            className={`absolute left-3 whitespace-nowrap rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur ${p.video ? 'bottom-3' : 'top-3'}`}
+            className={`absolute whitespace-nowrap rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur ${datePosition}`}
           >
             {t(p.period)}
           </span>
@@ -181,6 +210,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
               controls
               playsInline
               preload="metadata"
+              aria-label={p.video.label ? t(p.video.label) : p.title}
               poster={asset(p.video.poster)}
               className="h-full w-full bg-black object-contain"
             >
@@ -268,7 +298,7 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
           </div>
 
           {p.privateNote && <p className="text-sm text-faint">{t(p.privateNote)}</p>}
-          <Links p={p} size="md" />
+          {p.repositories ? <Repositories repositories={p.repositories} /> : <Links p={p} size="md" />}
         </div>
       </motion.div>
     </motion.div>
@@ -277,11 +307,19 @@ function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
 
 /* ---------------- page ---------------- */
 
-export function ProjectsPage() {
+export function ProjectsPage({
+  projectId,
+  onOpenProject,
+  onCloseProject,
+}: {
+  projectId: string | null
+  onOpenProject: (id: string) => void
+  onCloseProject: () => void
+}) {
   const { t } = useLang()
   const [filter, setFilter] = useState<'all' | Category>('all')
-  const [openId, setOpenId] = useState<string | null>(null)
-  const lastFocus = useRef<HTMLElement | null>(null)
+  const openProject = projectId ? projectById(projectId) : undefined
+  const lastFocus = useRef<HTMLButtonElement | null>(null)
 
   const list = filter === 'all' ? projects : projects.filter((p) => p.categories.includes(filter))
   const stats = [
@@ -290,14 +328,17 @@ export function ProjectsPage() {
     { n: projects.filter((p) => p.links.some((l) => l.kind === 'demo')).length, label: ui.statDemos },
   ]
 
-  const open = useCallback((id: string) => {
-    lastFocus.current = document.activeElement as HTMLElement
-    setOpenId(id)
-  }, [])
-  const close = useCallback(() => {
-    setOpenId(null)
-    lastFocus.current?.focus()
-  }, [])
+  const open = (id: string, trigger: HTMLButtonElement) => {
+    lastFocus.current = trigger
+    onOpenProject(id)
+  }
+
+  useEffect(() => {
+    if (!openProject) {
+      lastFocus.current?.focus({ preventScroll: true })
+      lastFocus.current = null
+    }
+  }, [openProject])
 
   return (
     <section className="pt-12 sm:pt-16">
@@ -353,7 +394,7 @@ export function ProjectsPage() {
         </AnimatePresence>
       </motion.div>
 
-      <AnimatePresence>{openId && <ProjectModal key={openId} p={projectById(openId)} onClose={close} />}</AnimatePresence>
+      <AnimatePresence>{openProject && <ProjectModal key={openProject.id} p={openProject} onClose={onCloseProject} />}</AnimatePresence>
     </section>
   )
 }

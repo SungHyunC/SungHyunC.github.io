@@ -46,10 +46,11 @@ export type Project = {
   pixelated?: boolean
   art?: Art
   /** A self-hosted video shown at the top of the details panel instead of the image. */
-  video?: { src: string; poster: string; captions?: string }
+  video?: { src: string; poster: string; captions?: string; label?: Text }
   /** The newest or strongest work: shown first, on the wide card. */
   featured?: boolean
   links: ProjectLink[]
+  repositories?: { name: string; href: string; description: Text }[]
   award?: Award
   /** Shown instead of a repository link when the code is private. */
   privateNote?: Text
