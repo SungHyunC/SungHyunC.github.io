@@ -382,8 +382,8 @@ export const projects: Project[] = [
     period: { en: 'Fall 2026', ko: '2026년 가을' },
     role: { en: 'Capstone', ko: '캡스톤 디자인' },
     summary: {
-      en: 'Six agents run a simulated campus beside a rule-based BMS and cut energy cost by 16.7%, with a QLoRA fine-tuned local LLM assistant.',
-      ko: '에이전트 6개가 규칙 기반 BMS와 나란히 가상 캠퍼스를 운영해 에너지 비용을 16.7% 줄이고, QLoRA로 미세조정한 로컬 LLM 어시스턴트가 함께합니다.',
+      en: 'Six agents run a simulated campus beside a rule-based BMS and cut energy cost by 17.4%, with a QLoRA fine-tuned local LLM assistant.',
+      ko: '에이전트 6개가 규칙 기반 BMS와 나란히 가상 캠퍼스를 운영해 에너지 비용을 17.4% 줄이고, QLoRA로 미세조정한 로컬 LLM 어시스턴트가 함께합니다.',
     },
     description: {
       en: 'Six agents (coordinator, HVAC, lighting, PV, ESS, EV charging) run a simulated campus side by side with a rule-based BMS on identical inputs, with a QLoRA fine-tuned local LLM assistant.',
@@ -391,8 +391,8 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        en: 'Cut energy cost by 16.7 ± 0.2% vs. the rule-based BMS and held peak demand under the 1,000 kW limit (0 vs. 1,996 minutes over) in simulation; ablations and nine stress scenarios, including one where the agents do worse, are reported.',
-        ko: '시뮬레이션에서 규칙 기반 BMS보다 에너지 비용을 16.7 ± 0.2% 줄이고 피크 수요를 1,000kW 한도 아래로 유지했습니다(초과 0분 vs 1,996분). 제거 실험과, 에이전트가 더 나빴던 경우를 포함한 스트레스 시나리오 9개도 함께 보고합니다.',
+        en: 'Cut energy cost by 17.4 ± 0.1% vs. the rule-based BMS and held peak demand under the 1,000 kW limit (0 vs. 1,996 minutes over) in simulation; ablations and nine stress scenarios, including one where the agents do worse, are reported.',
+        ko: '시뮬레이션에서 규칙 기반 BMS보다 에너지 비용을 17.4 ± 0.1% 줄이고 피크 수요를 1,000kW 한도 아래로 유지했습니다(초과 0분 vs 1,996분). 제거 실험과, 에이전트가 더 나빴던 경우를 포함한 스트레스 시나리오 9개도 함께 보고합니다.',
       },
       {
         en: 'Fine-tuned Qwen3-8B with QLoRA on simulator-generated data: answers passing a number check rose from 86.4% to 98.3%, and proposed actions that would change nothing fell from 121/228 to 3/209.',
@@ -404,7 +404,7 @@ export const projects: Project[] = [
       },
     ],
     metric: {
-      value: { en: '−16.7%', ko: '−16.7%' },
+      value: { en: '−17.4%', ko: '−17.4%' },
       label: { en: 'energy cost vs. a rule-based BMS', ko: '규칙 기반 BMS 대비 에너지 비용' },
     },
     tech: ['Python', 'JavaScript', 'Three.js', 'QLoRA', 'Ollama'],
