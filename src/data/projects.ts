@@ -44,8 +44,8 @@ export const capstoneIIAward: Award = {
 }
 
 export const kuAiAward: Award = {
-  short: { en: 'Top Award · KU AI Idea Challenge', ko: 'KU AI 창업 챌린지 최우수상' },
-  title: { en: 'Top Award', ko: '최우수상' },
+  short: { en: 'Top Excellence Award · KU AI Idea Challenge', ko: 'KU AI 창업 챌린지 최우수상' },
+  title: { en: 'Top Excellence Award', ko: '최우수상' },
   event: { en: 'KU AI Startup Idea Challenge 2026, Korea University', ko: '2026 고려대학교 KU AI 창업 아이디어 챌린지' },
   date: { en: 'Aug 2026', ko: '2026년 8월' },
   note: { en: 'Team entry, as team lead', ko: '팀장으로 참가' },
@@ -268,7 +268,7 @@ export const projects: Project[] = [
       ko: '실제 블랙박스 영상을 납품할 수 있는 엣지케이스 데이터로 바꿉니다. 드문 주행 사건을 찾고, 얼굴과 번호판을 되돌릴 수 없게 가리고, 권리·개인정보·품질 게이트를 통과한 것만 내보냅니다.',
     },
     description: {
-      en: 'A working end-to-end system, not a mock-up: one video file in, then real GPU inference, a masked MP4, an OpenSCENARIO file and a hashed, signed delivery package out. The startup idea behind it won the Top Award at the KU AI Startup Idea Challenge 2026.',
+      en: 'A working end-to-end system, not a mock-up: one video file in, then real GPU inference, a masked MP4, an OpenSCENARIO file and a hashed, signed delivery package out. The startup idea behind it won the Top Excellence Award at the KU AI Startup Idea Challenge 2026.',
       ko: '데모가 아니라 실제로 도는 시스템입니다. 영상 파일 하나를 넣으면 GPU에서 실제 추론이 돌고, 마스킹된 MP4와 OpenSCENARIO 파일, 해시와 서명이 붙은 납품 패키지가 나옵니다. 이 사업 아이디어로 2026 KU AI 창업 아이디어 챌린지 최우수상을 받았습니다.',
     },
     bullets: [

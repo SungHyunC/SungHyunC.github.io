@@ -61,7 +61,7 @@ export const awards: Entry[] = [
     detail: { en: 'MA-BEMS, first of 10 projects', ko: 'MA-BEMS · 발표 10건 중 1위 · 전태웅교수 장학금' },
   },
   {
-    title: { en: 'Top Award', ko: '최우수상' },
+    title: { en: 'Top Excellence Award', ko: '최우수상' },
     org: { en: 'KU\u00a0AI Startup Idea Challenge 2026, Korea University', ko: '2026 고려대학교 KU\u00a0AI 창업 아이디어 챌린지' },
     date: { en: 'Aug 2026', ko: '2026년 8월' },
     detail: { en: 'ROADMINE, as team lead', ko: 'ROADMINE · 팀장' },
