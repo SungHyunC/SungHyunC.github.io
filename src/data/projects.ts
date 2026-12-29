@@ -395,8 +395,8 @@ export const projects: Project[] = [
         ko: '시뮬레이션에서 규칙 기반 BMS보다 에너지 비용을 17.4 ± 0.1% 줄이고 피크 수요를 1,000kW 한도 아래로 유지했습니다(초과 0분 vs 1,996분). 제거 실험과, 에이전트가 더 나빴던 경우를 포함한 스트레스 시나리오 9개도 함께 보고합니다.',
       },
       {
-        en: 'Fine-tuned Qwen3-8B with QLoRA on simulator-generated data: answers passing a number check rose from 86.4% to 98.3%, and proposed actions that would change nothing fell from 121/228 to 3/209.',
-        ko: '시뮬레이터가 만든 데이터로 Qwen3-8B를 QLoRA 미세조정해 수치 검증 통과율을 86.4%에서 98.3%로 높이고, 아무것도 바꾸지 않는 제안을 121/228에서 3/209로 줄였습니다.',
+        en: 'Fine-tuned Qwen3-8B with QLoRA on simulator-generated data: answers passing a number check rose from 81.0% to 97.4%, and proposed actions that would change nothing fell from 158/508 to 0/390.',
+        ko: '시뮬레이터가 만든 데이터로 Qwen3-8B를 QLoRA 미세조정해 수치 검증 통과율을 81.0%에서 97.4%로 높이고, 아무것도 바꾸지 않는 제안을 158/508에서 0/390으로 줄였습니다.',
       },
       {
         en: 'Deployed as a static dashboard on GitHub Pages, with an access-keyed LLM gateway behind a Cloudflare tunnel.',
